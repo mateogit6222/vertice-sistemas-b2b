@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { listLeads, updateLeadStatus, deleteLead, getServiceMode } from './leadService';
 import type { DiagnosticLead, LeadStatus, LeadServiceMode } from './types';
 
-export function LeadsCloudPanel() {
+interface LeadsCloudPanelProps {
+  refreshKey?: number;
+}
+
+export function LeadsCloudPanel({ refreshKey = 0 }: LeadsCloudPanelProps) {
   const [leads, setLeads] = useState<DiagnosticLead[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [serviceMode, setServiceMode] = useState<LeadServiceMode>({
@@ -21,7 +25,7 @@ export function LeadsCloudPanel() {
 
   useEffect(() => {
     loadLeads();
-  }, []);
+  }, [refreshKey]);
 
   async function handleStatusChange(lead: DiagnosticLead, newStatus: LeadStatus) {
     const updated = await updateLeadStatus({ id: lead.id, status: newStatus });
@@ -58,7 +62,7 @@ export function LeadsCloudPanel() {
   const badgeIcon = serviceMode.mode === 'aws' ? '☁️' : '💾';
   const emptyMessage = serviceMode.mode === 'local'
     ? 'Los datos se guardan en localStorage del navegador (modo preview).'
-    : 'Los datos se sincronizan en tiempo real con AWS AppSync / DynamoDB.';
+    : 'Los datos se sincronizan en tiempo real con AWS Amplify (PostgreSQL Data API).';
 
   return (
     <section id="panel-leads" className="section-band" aria-labelledby="panel-leads-heading">
@@ -133,11 +137,11 @@ export function LeadsCloudPanel() {
         <details className="panel-details">
           <summary>Detalles técnicos de la integración</summary>
           <div className="panel-details-content">
-            <p><strong>Backend:</strong> AWS Amplify Gen 2 (AppSync GraphQL + DynamoDB + Cognito)</p>
-            <p><strong>Autorización:</strong> API Key pública (expira en 30 días) — permite envío y consulta sin registro.</p>
-            <p><strong>Modelo:</strong> <code>DiagnosticLead</code> con campos: company, email, plan, processDescription, estimatedMonthlySavingsEur, status (NUEVO/CONTACTADO/CERRADO), createdAt.</p>
-            <p><strong>Fallback local:</strong> Si <code>amplify_outputs.json</code> no existe, la app usa <code>localStorage</code> automáticamente.</p>
-            <p><strong>Despliegue:</strong> <code>amplify.yml</code> configura build de frontend y backend pipeline-deploy en Amplify Hosting.</p>
+            <p><strong>Backend:</strong> AWS Amplify (PostgreSQL 17 + Data API PostgREST con fallback Gen 2 DynamoDB)</p>
+            <p><strong>Seguridad:</strong> Row-Level Security (RLS) activa en PostgreSQL y clave publicable <code>AMPLIFY_BACKEND_PUBLISHABLE_KEY</code>.</p>
+            <p><strong>Tabla:</strong> <code>public.diagnostic_leads</code> (id, company, email, plan, process_description, estimated_monthly_savings_eur, status, created_at).</p>
+            <p><strong>Fallback local:</strong> Si no hay variables de backend configuradas, la app usa <code>localStorage</code> automáticamente.</p>
+            <p><strong>Despliegue:</strong> CI/CD continuo en AWS Amplify Hosting con cabeceras de seguridad en <code>customHttp.yml</code>.</p>
           </div>
         </details>
       </div>

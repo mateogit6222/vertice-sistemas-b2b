@@ -1,7 +1,7 @@
 /*
   # Content Security Policy — Strict, no inline scripts/styles
-  # connect-src includes AWS AppSync/Cognito endpoints for Amplify Gen 2
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; manifest-src 'self'; connect-src 'self' https://*.amazonaws.com wss://*.amazonaws.com
+  # connect-src includes AWS Amplify Data API / AppSync / Cognito endpoints
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; manifest-src 'self'; connect-src 'self' https://*.amazonaws.com wss://*.amazonaws.com https://*.amplify.aws https://*.amplifyapp.com
   # HSTS — 1 year, include subdomains, preload eligible
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   # Prevent MIME type sniffing

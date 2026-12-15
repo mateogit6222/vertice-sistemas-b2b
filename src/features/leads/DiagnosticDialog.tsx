@@ -1,6 +1,6 @@
 import { type FormEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { PRICING_TIERS } from '../../features/marketing/data';
-import type { CreateLeadInput } from './types';
+import type { CreateLeadInput, DiagnosticLead } from './types';
 import { createLead } from './leadService';
 
 type FormControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -9,12 +9,14 @@ interface DiagnosticDialogProps {
   openRequestId: number;
   selectedPlan: string;
   onPlanChange: (plan: string) => void;
+  onLeadCreated?: (lead: DiagnosticLead) => void;
 }
 
 export function DiagnosticDialog({
   openRequestId,
   selectedPlan,
   onPlanChange,
+  onLeadCreated,
 }: DiagnosticDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [company, setCompany] = useState<string>('');
@@ -215,6 +217,7 @@ export function DiagnosticDialog({
 
     try {
       const lead = await createLead(input);
+      onLeadCreated?.(lead);
       setFeedback(
         `Solicitud registrada para ${lead.company} (${lead.plan}). Un ingeniero senior responderá en < 24 h laborables.`
       );

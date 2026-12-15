@@ -103,3 +103,17 @@
 - Auditoría de seguridad: cero sumideros XSS, headers endurecidos.
 
 **Consecuencias:** Proyecto listo para `git push` → Amplify Hosting despliega frontend + backend (AppSync + DynamoDB + Cognito) en una sola pipeline. Equipo puede trabajar en features aisladas (`marketing`, `roi-calculator`, `leads`) sin colisiones. Evaluadores pueden probar persistencia real en la nube desde la URL pública sin registrarse.
+
+
+---
+
+## DEC-008: Conexión Real a AWS Amplify (PostgreSQL 17 + PostgREST Data API + RLS)
+**Fecha:** 2026-12-15
+**Estado:** Aceptada
+**Contexto:** El entorno Amplify aprovisionó backend PostgreSQL gestionado con `AMPLIFY_BACKEND_URL` y `AMPLIFY_BACKEND_PUBLISHABLE_KEY`.
+**Decisión:**
+- Exponer `import.meta.env.AMPLIFY_BACKEND_URL` y `import.meta.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY` mediante `define` en `vite.config.ts` y declararlos en `src/vite-env.d.ts`.
+- Implementar soporte directo contra `${backendUrl}/rest/diagnostic_leads` en `src/features/leads/leadService.ts` usando la cabecera `apikey`, manteniendo el fallback a `localStorage`.
+- Definir migración SQL reproducible en `amplify/migrations/001_create_diagnostic_leads.sql` con RLS habilitado (`anon, authenticated`).
+- Ampliar `connect-src` de la CSP en `customHttp.yml`, `public/_headers` y `vite.config.ts` para incluir `https://*.amplify.aws` y `https://*.amplifyapp.com`.
+- Refrescar automáticamente `LeadsCloudPanel` al crear un nuevo lead desde `DiagnosticDialog` (`onLeadCreated` / `refreshKey`).

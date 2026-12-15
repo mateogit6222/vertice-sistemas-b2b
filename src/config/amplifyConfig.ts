@@ -6,9 +6,26 @@ interface AmplifyOutputs {
   [key: string]: unknown;
 }
 
+export interface AmplifyBackendConfig {
+  backendUrl: string;
+  publishableKey: string;
+}
+
 const amplifyOutputsModules = import.meta.glob<{ default: AmplifyOutputs }>('../../amplify_outputs.json', { eager: true });
 
 let configured = false;
+
+export function getAmplifyBackendConfig(): AmplifyBackendConfig | null {
+  const rawUrl = (import.meta.env.AMPLIFY_BACKEND_URL ?? '').trim();
+  const key = (import.meta.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY ?? '').trim();
+  if (!rawUrl || !key) {
+    return null;
+  }
+  return {
+    backendUrl: rawUrl.replace(/\/+$/, ''),
+    publishableKey: key,
+  };
+}
 
 export function getAmplifyOutputs(): AmplifyOutputs | null {
   const key = Object.keys(amplifyOutputsModules).find((k) => k.endsWith('amplify_outputs.json'));
@@ -20,7 +37,7 @@ export function getAmplifyOutputs(): AmplifyOutputs | null {
 }
 
 export function isAmplifyConfigured(): boolean {
-  return getAmplifyOutputs() !== null;
+  return getAmplifyBackendConfig() !== null || getAmplifyOutputs() !== null;
 }
 
 /**

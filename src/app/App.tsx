@@ -13,10 +13,15 @@ import { useState } from 'react';
 export function App() {
   const [selectedPlan, setSelectedPlan] = useState<string>('Implementación Core (2.900 €)');
   const [openRequestId, setOpenRequestId] = useState<number>(0);
+  const [leadsRefreshKey, setLeadsRefreshKey] = useState<number>(0);
 
   function handleOpenDialog(plan: string) {
     setSelectedPlan(plan);
     setOpenRequestId((prev) => prev + 1);
+  }
+
+  function handleLeadCreated() {
+    setLeadsRefreshKey((prev) => prev + 1);
   }
 
   return (
@@ -32,13 +37,14 @@ export function App() {
           <RoiCalculator onOpenDialog={handleOpenDialog} />
           <PricingSection onOpenDialog={handleOpenDialog} />
           <FaqSection />
-          <LeadsCloudPanel />
+          <LeadsCloudPanel refreshKey={leadsRefreshKey} />
         </main>
         <Footer />
         <DiagnosticDialog
           openRequestId={openRequestId}
           selectedPlan={selectedPlan}
           onPlanChange={setSelectedPlan}
+          onLeadCreated={handleLeadCreated}
         />
       </>
     </AmplifyProvider>
