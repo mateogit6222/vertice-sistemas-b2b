@@ -1,0 +1,21 @@
+# Vértice Sistemas
+> Consultora B2B de automatización operativa e IA aplicada para pymes en España. Arquitectura n8n, ERPs y copilotos privados RGPD.
+
+## Páginas principales
+- [Inicio](https://verticesistemas.es/): Automatizamos la operativa repetitiva de tu pyme en 30 días. Diagnóstico técnico en 10 días.
+- [Soluciones](https://verticesistemas.es/#soluciones): Tres sistemas probados — triaje de leads, OCR de facturas, copiloto interno privado.
+- [Calculadora ROI](https://verticesistemas.es/#calculadora-roi): Simulador transparente de ahorro estimado antes de contratar.
+- [Planes y tarifas](https://verticesistemas.es/#planes): Diagnóstico Express (950 €), Implementación Core (2.900 €), Socio Técnico Continuo (890 €/mes).
+- [Preguntas frecuentes](https://verticesistemas.es/#faq): RGPD, cambio de ERP, servidores, propiedad del código.
+
+## Datos clave
+- Empresa: Vértice Sistemas
+- Ubicación: Madrid, España (servicio remoto UE)
+- Especialidad: Automatización B2B con n8n, IA privada, integración ERP/CRM
+- Modelo de precios: Tarifas cerradas, sin permanencias, código 100% del cliente
+- Cumplimiento: RGPD estricto, servidores en UE, cero retención para entrenamiento
+- Stack técnico: React 19, TypeScript, Vite, n8n, nube europea
+
+## Contacto
+- Email: hola@verticesistemas.es
+- Web: https://verticesistemas.es/

@@ -1,0 +1,301 @@
+/* ========================================================================
+   Modern Web Guidance — Top-Layer Animations, Popover, Anchor Positioning
+   ======================================================================== */
+
+/* --------------------------------------------------------------------------
+   Popover API — Base styles with progressive enhancement fallbacks
+   ------------------------------------------------------------------------ */
+/* Hide popovers before polyfill loads in unsupported browsers */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Polyfill-safe open state selector */
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+.popover-panel {
+  max-width: 340px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(20, 22, 25, 0.14);
+  opacity: 0;
+  transform: translateY(6px);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+  transition-behavior: allow-discrete;
+}
+
+.popover-panel:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .popover-panel:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .popover-panel {
+    transition-duration: 0.01ms;
+  }
+}
+
+.popover-panel p {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.popover-menu {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 210px;
+}
+
+.popover-menu a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   CSS Anchor Positioning — with @supports fallback for unsupported browsers
+   ------------------------------------------------------------------------ */
+@supports (anchor-name: --rgpd-btn) {
+  .anchor-rgpd-trigger {
+    anchor-name: --rgpd-btn;
+  }
+  .popover-rgpd {
+    position-anchor: --rgpd-btn;
+    position-area: bottom span-right;
+    margin-top: 0.5rem;
+    inset: auto;
+    margin: 0;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  .anchor-sla-trigger {
+    anchor-name: --sla-btn;
+  }
+  .popover-sla {
+    position-anchor: --sla-btn;
+    position-area: bottom span-right;
+    margin-top: 0.5rem;
+    inset: auto;
+    margin: 0;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  .anchor-menu-trigger {
+    anchor-name: --menu-btn;
+  }
+  .popover-menu {
+    position-anchor: --menu-btn;
+    position-area: bottom span-left;
+    margin-top: 0.5rem;
+    inset: auto;
+    margin: 0;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+/* Fallback for browsers without anchor positioning */
+@supports not (anchor-name: --rgpd-btn) {
+  .popover-rgpd,
+  .popover-sla,
+  .popover-menu {
+    /* Default centered popover placement retained */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Native <dialog> — Modal with proper animations and scroll containment
+   ------------------------------------------------------------------------ */
+dialog {
+  width: min(100% - 2rem, 540px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+/* Scroll containment for modal dialogs (progressive enhancement) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(20, 22, 25, 0.58);
+  backdrop-filter: blur(3px);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background: rgba(20, 22, 25, 0.58);
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    background: rgba(20, 22, 25, 0);
+  }
+}
+
+/* Reduced motion for dialog */
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Form validation — :user-invalid with ARIA sync fallback
+   ------------------------------------------------------------------------ */
+.field input:user-invalid,
+.field textarea:user-invalid,
+.field select:user-invalid {
+  border-color: var(--danger);
+  background: #fff5f5;
+}
+
+.field input:user-valid,
+.field textarea:user-valid,
+.field select:user-valid {
+  border-color: var(--ok);
+}
+
+.field:has(:user-invalid) label {
+  color: var(--danger);
+}
+
+/* Fallback for browsers without :user-invalid */
+:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background: #fff5f5;
+}
+:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--ok);
+}
+.field:has(:is(:user-invalid, .user-invalid-fallback)) label {
+  color: var(--danger);
+}
+
+/* Success state */
+.field :is(:user-valid, .user-valid-fallback) {
+  border-color: var(--ok);
+}
+
+/* Visually hidden utility for live region */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* --------------------------------------------------------------------------
+   Accordion — <details name> with animation
+   ------------------------------------------------------------------------ */
+.faq-list details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-list details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Custom marker for summary */
+.faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  cursor: pointer;
+}
+
+.faq-list summary::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+  transition: rotate 0.2s ease;
+}
+
+.faq-list details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.faq-list summary:dir(rtl)::before {
+  rotate: 90deg;
+}
+
+.faq-list details[open] > summary:dir(rtl)::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

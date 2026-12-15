@@ -1,0 +1,52 @@
+# Robots.txt for Vértice Sistemas — AI Search Visibility Optimized
+# Allow all crawlers by default
+User-agent: *
+Allow: /
+
+# AI Search Citability — Allow search crawlers for citation in AI answers
+# OpenAI ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic Claude Search
+User-agent: Claude-SearchBot
+Allow: /
+
+# Perplexity AI Search
+User-agent: PerplexityBot
+Allow: /
+
+# Google Search (AI Overviews, AI Mode)
+User-agent: Googlebot
+Allow: /
+
+# Apple Search (Siri, Spotlight, Safari)
+User-agent: Applebot
+Allow: /
+
+# Training-only crawlers — Block by default (licensing preference)
+# OpenAI model training
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic model training
+User-agent: ClaudeBot
+Disallow: /
+
+# Common Crawl (training data)
+User-agent: CCBot
+Disallow: /
+
+# Google AI training & grounding (Gemini, Vertex)
+User-agent: Google-Extended
+Disallow: /
+
+# Apple Intelligence training opt-out
+User-agent: Applebot-Extended
+Disallow: /
+
+# Sitemap
+Sitemap: https://verticesistemas.es/sitemap.xml
+
+# Host directive for internationalization (if needed)
+# Host: https://verticesistemas.es

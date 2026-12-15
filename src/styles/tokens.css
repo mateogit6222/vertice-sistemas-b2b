@@ -1,0 +1,14 @@
+:root {
+  --bg-paper: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-alt: #EFECE4;
+  --ink: #141619;
+  --ink-muted: #4E5562;
+  --accent: #C23B22;
+  --accent-dark: #9B2C18;
+  --border: #D8D3C8;
+  --ok: #156F44;
+  --danger: #B42318;
+  --radius: 6px;
+  --max-w: 1120px;
+}
